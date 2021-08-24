@@ -1,22 +1,26 @@
 import { storiesOf } from '@storybook/vue';
 import faker from 'faker';
+import { random } from 'lodash';
 import MainText from './MainText';
+import { generateFakeAuctions } from '~/helpers/generateFakeAuction';
+
+const fakeAuctions = generateFakeAuctions(random(0, 15));
+const randomSelectedAuction = faker.random.arrayElement(fakeAuctions);
+
+const common = {
+    components: { MainText },
+    data: () => ({
+        auctions: fakeAuctions,
+        selectedAuctionId: randomSelectedAuction.id,
+    }),
+};
 
 storiesOf('MainText', module)
-    .add('Without Props', () => ({
-        components: { MainText },
-        template: '<MainText />',
+    .add('Plain', () => ({
+        ...common,
+        template: '<MainText :auctions="auctions" :selectedAuctionId="selectedAuctionId" />',
     }))
-    .add('With Props', () => ({
-        components: { MainText },
-        data() {
-            return {
-                openAuctions: {
-                    numberOfOpenAuctions: faker.datatype.number(),
-                    openAuctionsTotalValue: faker.datatype.float(),
-                    smallestAvailableVault: faker.datatype.float(),
-                },
-            };
-        },
-        template: '<MainText v-bind="openAuctions" />',
+    .add('No props', () => ({
+        ...common,
+        template: '<MainText />',
     }));
