@@ -4,7 +4,7 @@ declare module '*.svg' {
     export default Vue;
 }
 
-// allow typescript to properly process png imports
+// allow typescript to properly process image imports
 declare module '*.png' {
     const content: string;
     export default content;
@@ -14,14 +14,15 @@ declare module '*.jpg' {
     export default content;
 }
 
-// stub modules that unfortunetely doesn't have any types
-declare module '@makerdao/*' {
-    const content: any;
-    export default content;
+declare interface Window {
+    maker?: any;
+    ethereum?: any;
 }
-declare module 'dai-monorepo/*' {
-    const content: any;
-    export default content;
+
+declare interface SelectOption {
+    label: string;
+    value: string;
+    icon?: object;
 }
 
 declare interface Auction {
@@ -87,22 +88,17 @@ declare interface NetworkConfig {
     uniswapV2LpTokenCalleeDaiAddress: string;
 }
 
-declare interface Indexable {
-    [key: string]: any;
-}
-
-declare interface SelectOption {
-    label: string;
-    value: string;
-    icon?: object;
-}
-
 declare interface MakerParams {
     step: BigNumber | number;
     cut: BigNumber | number;
 }
 
-declare interface Window {
-    maker?: any;
-    ethereum?: any;
+declare interface MessageContent {
+    key: string;
+    content: string;
+    duration: number;
+}
+
+declare interface Notifier {
+    (messageType: 'loading' | 'error' | 'success' | 'info', messageContent: MessageContent): void;
 }
