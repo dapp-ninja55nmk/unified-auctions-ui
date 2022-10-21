@@ -45,9 +45,9 @@ const getMarketPrice = async function (
     return daiAmount.dividedBy(collateralAmount);
 };
 
-const UniswapV2CalleeDai: CalleeFunctions = {
+const CurveLpTokenUniv3Callee: CalleeFunctions = {
     getCalleeData,
     getMarketPrice,
 };
 
-export default UniswapV2CalleeDai;
+export default CurveLpTokenUniv3Callee;
