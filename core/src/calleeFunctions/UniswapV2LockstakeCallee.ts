@@ -30,22 +30,19 @@ const getMarketPrice = async function (
     amount: BigNumber
 ): Promise<{ price: BigNumber; pools: Pool[] }> {
     const marketData = collateral.exchanges[marketId];
-    if (marketData.callee !== 'UniswapV2LockstakeCallee') {
+    if (marketData?.callee !== 'UniswapV2LockstakeCallee') {
         throw new Error(`Can not get market price for the "${collateral.ilk}"`);
     }
-    let price = await getRegularTokenExchangeRateBySymbol(network, collateral.symbol, marketId, amount);
-    if (marketData.route[0] === 'SKY') {
-        price = price.multipliedBy(24_000);
-    }
+    const price = await getRegularTokenExchangeRateBySymbol(network, collateral.symbol, marketId, amount);
     return {
         price,
         pools: await routeToPool(network, marketData.route, collateral.symbol),
     };
 };
 
-const UniswapV2CalleeDai: CalleeFunctions = {
+const UniswapV2LockstakeCallee: CalleeFunctions = {
     getCalleeData,
     getMarketPrice,
 };
 
-export default UniswapV2CalleeDai;
+export default UniswapV2LockstakeCallee;
